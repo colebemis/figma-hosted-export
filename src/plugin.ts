@@ -22,7 +22,7 @@ async function sendSelectionToUi() {
       .filter((node) => node.type === 'FRAME' || node.type === 'COMPONENT' || node.type === 'INSTANCE')
       .map(async (node) => {
         const svgUint8Array = await node.exportAsync({format: 'SVG'})
-        const svgString = String.fromCharCode.apply(null, Array.from(svgUint8Array))
+        const svgString = new TextDecoder().decode(svgUint8Array)
         return {
           name: node.name,
           contents: svgString,
